@@ -1,8 +1,0 @@
-services:
-  portfolio-blog:
-    build: .
-    ports:
-      - "10002:80"
-    restart: unless-stopped
-    extra_hosts:
-      - "host.docker.internal:host-gateway"
