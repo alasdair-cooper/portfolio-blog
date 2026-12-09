@@ -1,8 +1,7 @@
-#![feature(hash_map_macro)]
-
 mod components;
 
 use std::cmp::Ordering;
+use std::collections::HashMap;
 
 use crate::components::{
     buttons::{button, *},
@@ -273,7 +272,7 @@ struct ProjectData {
 
 impl ProjectData {
     fn to_project(&self, tags: &Vec<TagData>) -> Project {
-        let mut tag_lookup = hash_map! {};
+        let mut tag_lookup = HashMap::new();
 
         for tag in tags {
             tag_lookup.insert(tag.id().clone(), tag.clone());
